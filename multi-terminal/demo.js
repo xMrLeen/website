@@ -21,7 +21,7 @@
   const grid = make('div', { className: 'grid' });
   const empty = make('div', { className: 'empty', hidden: true }, make('b', { textContent: 'No terminals open' }), make('span', { textContent: 'Press New terminal' }));
   grid.append(empty);
-  app.replaceChildren(make('header', {}, make('span', {}, make('img', { src: '/shared/multi.svg', alt: '', width: 30, height: 30 }), 'Multi Terminal'), plus), grid);
+  app.replaceChildren(make('header', {}, make('span', {}, make('img', { src: '/website/shared/multi.svg', alt: '', width: 30, height: 30 }), 'Multi Terminal'), plus), grid);
   document.getElementById('note').textContent = 'Try it: open more, close some, click one. This is a demo, and nothing runs in it. The real app is for Windows.';
 
   let terms = [], count = 0, now = null, touched = false;
