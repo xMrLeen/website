@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi Terminal: PowerShell terminals in one window</title>
+<meta name="description" content="A small open-source Windows app that puts several PowerShell terminals in one window and arranges them by itself. Try the demo in your browser.">
+<meta name="theme-color" content="#0f0f15">
+<link rel="icon" href="/shared/multi.svg" type="image/svg+xml">
+<link rel="preload" href="/shared/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/vendor/lenis.css">
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/multi-terminal/style.css">
+<link rel="stylesheet" href="/shared/fx.css">
+</head>
+<body>
+<div class="curtain" aria-hidden="true"><span>Multi</span></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap bar">
+  <a href="/multi-terminal/"><img src="/shared/multi.svg" alt="" width="30" height="30">Multi Terminal</a>
+  <nav aria-label="Sites">
+    <a href="/chorus/">Chorus</a>
+    <a href="/chorus-lite/">Chorus Lite</a>
+    <a href="https://github.com/xMrLeen/multi-terminal">GitHub</a>
+    <a href="/">Who built it</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <h1>One window, all your terminals.</h1>
+    <p class="sub">Multi Terminal opens PowerShell in a grid that arranges itself. It does nothing else.</p>
+  </div>
+
+  <section class="wrap try" aria-label="Demo">
+    <!-- demo.js swaps the picture for a window you can use -->
+    <div class="app" id="demo"><img src="/shared/img/multi.webp" alt="Multi Terminal with four PowerShell terminals in a grid, filled with demo text" width="1650" height="1020" fetchpriority="high"></div>
+    <p class="note" id="note">For Windows. The picture shows demo text.</p>
+  </section>
+
+  <section class="wrap keys">
+    <h2>Every shortcut</h2>
+    <dl>
+      <div><dt>New terminal</dt><dd><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>T</kbd></dd></div>
+      <div><dt>Close it</dt><dd><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>W</kbd></dd></div>
+      <div><dt>Go to the one beside it</dt><dd><kbd>Alt</kbd> <kbd>Arrows</kbd></dd></div>
+      <div><dt>Copy and paste</dt><dd><kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd> or right click</dd></div>
+      <div><dt>Text size</dt><dd><kbd>Ctrl</kbd> and the mouse wheel</dd></div>
+      <div><dt>Normal text size</dt><dd><kbd>Ctrl</kbd> <kbd>0</kbd></dd></div>
+    </dl>
+    <p class="note">Drop a file on a terminal and its path is typed in. Closing the window stops every terminal without asking.</p>
+  </section>
+
+  <section class="get">
+    <div class="wrap">
+      <h2>Get it</h2>
+      <p>Free and open source, for Windows.</p>
+      <p class="go"><a class="button" href="https://github.com/xMrLeen/multi-terminal/releases/latest/download/MultiTerminal-Setup.exe">Download for Windows</a> <a href="https://github.com/xMrLeen/multi-terminal">Multi Terminal on GitHub</a></p>
+      <p>Or build it yourself with Rust and the Visual Studio C++ build tools:</p>
+      <pre tabindex="0"><code>git clone https://github.com/xMrLeen/multi-terminal
+cd multi-terminal
+cargo build --release</code></pre>
+    </div>
+  </section>
+
+  <section class="wrap more">
+    <h2>Running coding agents in there?</h2>
+    <p>Chorus Lite also tells you which terminal is waiting for an answer.</p>
+    <p class="go"><a class="button" href="/chorus-lite/">See Chorus Lite</a> <a href="/chorus/">See the full Chorus</a></p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Multi Terminal is built by <a href="/">Mr. Leen</a>.</p>
+</footer>
+<script src="/shared/vendor/gsap.min.js" defer></script>
+<script src="/shared/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/shared/vendor/SplitText.min.js" defer></script>
+<script src="/shared/vendor/lenis.min.js" defer></script>
+<script src="/shared/motion.js" defer></script>
+<script src="/multi-terminal/demo.js" defer></script>
+<script src="/shared/fx.js?v=2" defer></script>
+</body>
+</html>

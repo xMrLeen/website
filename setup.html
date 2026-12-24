@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My setup: Mr. Leen</title>
+<meta name="description" content="My desk part by part: i7-14700 and RX 7800 XT, a 240 Hz monitor, a custom Wooting, a 3D printed mouse and my ALVIA pad.">
+<meta name="theme-color" content="#0a0b11">
+<link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/shared/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/vendor/lenis.css">
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/pages.css">
+<link rel="stylesheet" href="/shared/fx.css">
+</head>
+<body class="setup">
+<div class="curtain" aria-hidden="true"><span>Setup</span></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap bar">
+  <a href="/">Mr. Leen</a>
+  <nav aria-label="Main">
+    <a href="/projects">Projects</a>
+    <a href="/alvia">ALVIA</a>
+    <a href="/setup" aria-current="page">Setup</a>
+    <a href="/links">Links</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <h1>My setup</h1>
+  <p class="intro">The desk where I build and play. Tap a number or a name to see what it is.</p>
+
+  <div class="desk">
+    <div class="photo">
+      <img src="/shared/img/setup.webp" alt="My desk: a white PC with a glass side, a monitor showing the ALVIA site, a white keyboard, and a white mouse on the blue ALVIA pad. The ALVIA logo hangs on the wood wall." width="1000" height="1760">
+      <button type="button" class="spot s1" popovertarget="pc" aria-label="1, PC">1</button>
+      <button type="button" class="spot s2" popovertarget="monitor" aria-label="2, monitor">2</button>
+      <button type="button" class="spot s3" popovertarget="mouse" aria-label="3, mouse">3</button>
+      <button type="button" class="spot s4" popovertarget="keyboard" aria-label="4, keyboard">4</button>
+      <button type="button" class="spot s5" popovertarget="pad" aria-label="5, mousepad">5</button>
+      <button type="button" class="spot s6" popovertarget="wall" aria-label="6, on the wall">6</button>
+    </div>
+    <!-- A thing is one row here and one card with the same name further down (id = popovertarget).
+         class="extra" is for things without a number in the photo. -->
+    <ol class="gear">
+      <li><button type="button" popovertarget="pc">PC</button></li>
+      <li><button type="button" popovertarget="monitor">Monitor</button></li>
+      <li><button type="button" popovertarget="mouse">Mouse</button></li>
+      <li><button type="button" popovertarget="keyboard">Custom Wooting</button></li>
+      <li><button type="button" popovertarget="pad">Mousepad</button></li>
+      <li><button type="button" popovertarget="wall">On the wall</button></li>
+      <li class="extra"><button type="button" popovertarget="audio">In-ears</button></li>
+    </ol>
+  </div>
+</main>
+
+<div class="cards">
+  <section id="pc" popover aria-labelledby="pc-name" data-lenis-prevent>
+    <button type="button" class="shut" popovertarget="pc" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2 id="pc-name">PC</h2>
+    <dl>
+      <div><dt>Processor</dt><dd>Intel Core i7-14700</dd></div>
+      <div><dt>Graphics card</dt><dd>PowerColor Hellhound Spectral White RX 7800 XT, 16 GB</dd></div>
+      <div><dt>Memory</dt><dd>G.Skill Ripjaws S5, 2 × 32 GB</dd></div>
+      <div><dt>Storage</dt><dd>WD Black SN770, 2 TB</dd></div>
+      <div><dt>Mainboard</dt><dd>ASUS TUF Gaming Z790-BTF WiFi 7, white</dd></div>
+      <div><dt>Case</dt><dd>Lian Li O11 Vision Compact</dd></div>
+      <div><dt>Cooler</dt><dd>Arctic Liquid Freezer III ARGB</dd></div>
+      <div><dt>Fans</dt><dd>Jungle Leopard, a cheaper take on the Lian Li Uni Fan</dd></div>
+      <div><dt>Power supply</dt><dd>Seasonic Focus GX, 1000 W</dd></div>
+      <div><dt>GPU holder</dt><dd>My own, 3D printed</dd></div>
+    </dl>
+  </section>
+  <section id="monitor" popover aria-labelledby="monitor-name" data-lenis-prevent>
+    <button type="button" class="shut" popovertarget="monitor" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2 id="monitor-name">Monitor</h2>
+    <p>ROG Strix XG27AQDMGR. 2560 × 1440 at 240 Hz.</p>
+  </section>
+  <section id="mouse" popover aria-labelledby="mouse-name" data-lenis-prevent>
+    <button type="button" class="shut" popovertarget="mouse" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2 id="mouse-name">Mouse</h2>
+    <p>Lamzu Paro, or my own 3D printed mouse with the board of a Glorious Model O.</p>
+  </section>
+  <section id="keyboard" popover aria-labelledby="keyboard-name" data-lenis-prevent>
+    <button type="button" class="shut" popovertarget="keyboard" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2 id="keyboard-name">Custom Wooting</h2>
+    <dl>
+      <div><dt>Board</dt><dd>Wooting 60HE v2</dd></div>
+      <div><dt>Switches</dt><dd>Gateron Jade Pro</dd></div>
+      <div><dt>Case</dt><dd>Holy 60</dd></div>
+      <div><dt>Keycaps</dt><dd>Wooting</dd></div>
+    </dl>
+  </section>
+  <section id="pad" popover aria-labelledby="pad-name" data-lenis-prevent>
+    <button type="button" class="shut" popovertarget="pad" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2 id="pad-name">Mousepad</h2>
+    <p>ALVIA Control CC01 in Phantom Blue. <a href="/alvia">It’s my own brand</a></p>
+  </section>
+  <section id="wall" popover aria-labelledby="wall-name" data-lenis-prevent>
+    <button type="button" class="shut" popovertarget="wall" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2 id="wall-name">On the wall</h2>
+    <p>PNY GTX 1070 with 8 GB, my old graphics card.</p>
+  </section>
+  <section id="audio" popover aria-labelledby="audio-name" data-lenis-prevent>
+    <button type="button" class="shut" popovertarget="audio" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2 id="audio-name">In-ears</h2>
+    <p>Headphone Zone × Tangzu Wan’er S.G.</p>
+  </section>
+</div>
+
+<footer class="wrap foot">
+  <p>Lean, Switzerland</p>
+  <ul>
+    <li><a href="/">Start page</a></li>
+    <li><a href="https://github.com/xMrLeen">GitHub</a></li>
+    <li><a href="https://www.tiktok.com/@mr._leen">TikTok</a></li>
+  </ul>
+</footer>
+<script src="/shared/vendor/gsap.min.js" defer></script>
+<script src="/shared/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/shared/vendor/SplitText.min.js" defer></script>
+<script src="/shared/vendor/lenis.min.js" defer></script>
+<script src="/shared/motion.js" defer></script>
+<script src="/shared/fx.js?v=2" defer></script>
+</body>
+</html>

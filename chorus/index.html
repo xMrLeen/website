@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chorus: a team of coding agents on your own PC</title>
+<meta name="description" content="Claude Code, Codex, Gemini CLI and any shell in real terminals, a helper that starts and watches them, voice, calls and a phone view.">
+<link rel="icon" href="/shared/chorus.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ff8a3d">
+<link rel="preload" href="/shared/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/vendor/lenis.css">
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/chorus/style.css">
+<link rel="stylesheet" href="/shared/fx.css">
+</head>
+<body>
+<div class="curtain" aria-hidden="true"><span>Chorus</span></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="top">
+  <header class="wrap bar">
+    <a href="/chorus/"><img src="/shared/chorus.svg" alt="" width="30" height="30">Chorus</a>
+    <nav aria-label="Sites">
+      <a href="#workspace">What it does</a>
+      <a href="/chorus-lite/">Chorus Lite</a>
+      <a href="https://github.com/xMrLeen/chorus">GitHub</a>
+      <a href="/">Who built it</a>
+    </nav>
+  </header>
+
+  <div class="wrap hero">
+    <h1>A team of coding agents on your own PC.</h1>
+    <p>Chorus runs Claude Code, Codex, Gemini CLI and any shell in real terminals side by side. A helper starts them, watches them and tells you who needs an answer.</p>
+    <p class="status"><a href="https://github.com/xMrLeen/chorus/releases/latest/download/Chorus-Setup.exe">Download version 2.3.0 for Windows</a>. It’s free and <a href="https://github.com/xMrLeen/chorus">open source</a>.</p>
+    <img class="shot" src="/shared/img/chorus.webp?v=2" alt="Chorus with four terminals in a grid; the fourth asks a question and is marked Needs you" width="1800" height="1125" fetchpriority="high">
+  </div>
+</div>
+
+<main id="main">
+
+  <div class="marquee" aria-hidden="true"><div><b>Claude Code</b><i></i><b>Codex</b><i></i><b>Gemini CLI</b><i></i><b>OpenCode</b><i></i><b>Aider</b><i></i><b>PowerShell</b><i></i></div><div><b>Claude Code</b><i></i><b>Codex</b><i></i><b>Gemini CLI</b><i></i><b>OpenCode</b><i></i><b>Aider</b><i></i><b>PowerShell</b><i></i></div></div>
+
+  <section class="wrap split" id="workspace">
+    <div class="words">
+      <h2>Every terminal says how it’s doing.</h2>
+      <p>Put one, two, three, four or six panes on a workspace. Chorus reads each screen and marks it, so you don’t have to check them one by one.</p>
+      <div class="pane" data-state="needs" aria-hidden="true">
+        <p><b>Claude Code</b><span class="tag">Needs you</span></p>
+        <pre>&gt; fix the login test
+  reading test/login.test.js
+  editing src/session.js
+  run npm test?</pre>
+      </div>
+    </div>
+    <dl class="states">
+      <div class="needs"><dt>Needs you</dt><dd>A permission or yes/no question is waiting. Risky commands are labelled, for example “careful: deletes files”.</dd></div>
+      <div class="working"><dt>Working</dt><dd>The agent is busy. You hear about it if it has been stuck for 15 minutes.</dd></div>
+      <div class="done"><dt>Done</dt><dd>Finished, with a green dot until you look.</dd></div>
+      <div class="error"><dt>Error</dt><dd>Something broke. Hand the error to an agent with one button.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap helper">
+    <h2>Tell the Helper what you want and it sets up the agents.</h2>
+    <blockquote>“Two agents that compare these, one that builds the winner.”</blockquote>
+    <ul class="crew" aria-label="Example: the agents the Helper starts">
+      <li><b>Agent 1</b> compares</li>
+      <li><b>Agent 2</b> compares</li>
+      <li><b>Agent 3</b> builds the winner</li>
+    </ul>
+    <p>It writes a proper task for each agent, starts them as real terminals in a workspace of their own and reports back when they are done, often with buttons for what to do next. It manages the agents and changes no files itself.</p>
+    <p>Claude Code and Codex inside Chorus can start helpers of their own, which work in parallel under the lead’s pane and hand back short result files.</p>
+  </section>
+
+  <section class="wrap split phone">
+    <div class="words">
+      <h2>Answer from your phone.</h2>
+      <p>Scan a QR code in Settings and the same agents are on your phone. Allow or deny a command from the sofa.</p>
+      <p>Agents can call you when they’re done: in the app, through Discord, or ringing like a real phone call through Matrix.</p>
+    </div>
+    <div class="device"><img src="/shared/img/phone.webp" alt="Chorus on a phone, showing a waiting question with Deny and Allow once buttons" width="560" height="1212" loading="lazy"><i class="tap" aria-hidden="true"></i></div>
+  </section>
+
+  <div class="marquee back mid" aria-hidden="true"><div><b>Needs you</b><i></i><b>Working</b><i></i><b>Done</b><i></i><b>Error</b><i></i></div><div><b>Needs you</b><i></i><b>Working</b><i></i><b>Done</b><i></i><b>Error</b><i></i></div></div>
+
+  <section class="voice">
+    <div class="wrap">
+      <h2>Talk instead of typing.</h2>
+      <div class="wave" aria-hidden="true"></div>
+      <p class="said">“Add a dark mode toggle to the settings page, send it.”</p>
+      <div class="pair">
+        <p>Hold <kbd>Ctrl</kbd> + <kbd>Space</kbd> and speak. The words appear while you talk and go into the field you’re in. End with “send it” to send.</p>
+        <p>Speech becomes text on your own computer, in 25 European languages. No key, and nothing is sent anywhere.</p>
+        <p>Or say “Hey Chorus” and talk with the Helper like on the phone. Music pauses while you speak and comes back afterwards.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap rest">
+    <h2>The rest of Chorus</h2>
+    <dl>
+      <div><dt>A browser for your agents</dt><dd>A real Chrome with its own profile. You watch the pages next to the chat and can click in them yourself.</dd></div>
+      <div><dt>PC control, only with a yes</dt><dd>Claude can see the screen, click and type, but only after you agree. Moving the mouse or pressing <kbd>Esc</kbd> takes it back.</dd></div>
+      <div><dt>Code view</dt><dd>File tree, tabs, search and a diff against the last commit. Files an agent changes update live.</dd></div>
+      <div><dt>Chat with many models</dt><dd>OpenAI, Anthropic, Gemini, Mistral, local Ollama and more, or your existing Claude or ChatGPT plan.</dd></div>
+      <div><dt>Old sessions</dt><dd>Find and reopen past Claude Code and Codex conversations, also ones started outside Chorus.</dd></div>
+      <div><dt>Tasks and limits</dt><dd>A task board with bomb timers, next to your usage windows and today’s tokens.</dd></div>
+    </dl>
+  </section>
+
+  <section class="private">
+    <div class="wrap">
+      <h2>It stays on your computer.</h2>
+      <p>Chorus runs on your PC. Your prompts go only to the model providers you choose, and keys are stored encrypted. Extras such as Discord calls or song lyrics use their own online services.</p>
+      <p class="go"><a class="button" href="https://github.com/xMrLeen/chorus/releases/latest/download/Chorus-Setup.exe">Download for Windows</a> <a href="https://github.com/xMrLeen/chorus">Read the code on GitHub</a> <a href="/chorus-lite/">Want something smaller? Chorus Lite</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Chorus is built by <a href="/">Mr. Leen</a>. Parts of it come from <a href="https://github.com/LePro10/NeuralAgent">NeuralAgent</a> by Leandro Probst.</p>
+  <p>Claude Code, Codex and Gemini CLI belong to their makers.</p>
+</footer>
+<script src="/shared/vendor/gsap.min.js" defer></script>
+<script src="/shared/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/shared/vendor/SplitText.min.js" defer></script>
+<script src="/shared/vendor/lenis.min.js" defer></script>
+<script src="/shared/motion.js" defer></script>
+<script src="/chorus/motion.js" defer></script>
+<script src="/shared/fx.js?v=2" defer></script>
+</body>
+</html>

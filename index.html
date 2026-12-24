@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean (Mr. Leen): things I’ve built</title>
+<meta name="description" content="I’m Lean, an IT professional from Switzerland. ClickTracker, Chorus, Chorus Lite, Multi Terminal and ALVIA mousepads.">
+<meta name="theme-color" content="#0a0b11">
+<link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/shared/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/vendor/lenis.css">
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/shared/fx.css">
+</head>
+<body>
+<div class="curtain" aria-hidden="true"><span>Lean</span></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap bar">
+  <a href="/">Mr. Leen</a>
+  <nav aria-label="Main">
+    <a href="/projects">Projects</a>
+    <a href="/alvia">ALVIA</a>
+    <a href="/setup">Setup</a>
+    <a href="/links">Links</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="wrap hero">
+    <div class="intro">
+      <h1 aria-label="Hi, I’m Lean."><span aria-hidden="true">Hi,</span> <span aria-hidden="true">I’m</span> <span aria-hidden="true">Lean.</span></h1>
+      <p>I’m an IT professional from Switzerland. I build software, and one mousepad.</p>
+      <p class="go"><a class="button solid" href="#work">See my work</a> <a href="#about">About me</a></p>
+    </div>
+    <div class="dots" data-dots="load"><img src="/shared/img/stars.webp" alt="A cloud of glowing coloured dots" width="1160" height="1155" fetchpriority="high"></div>
+  </section>
+
+  <div class="bands">
+    <div class="marquee" aria-hidden="true"><div><b>ClickTracker</b><i></i><b>Chorus</b><i></i><b>Chorus Lite</b><i></i><b>Multi Terminal</b><i></i><b>ALVIA</b><i></i></div><div><b>ClickTracker</b><i></i><b>Chorus</b><i></i><b>Chorus Lite</b><i></i><b>Multi Terminal</b><i></i><b>ALVIA</b><i></i></div></div>
+    <div class="marquee back" aria-hidden="true"><div><b>Apps</b><i></i><b>Agents</b><i></i><b>Terminals</b><i></i><b>Mousepads</b><i></i></div><div><b>Apps</b><i></i><b>Agents</b><i></i><b>Terminals</b><i></i><b>Mousepads</b><i></i></div></div>
+  </div>
+
+  <section class="work" id="work">
+    <h2 class="wrap">Things I’ve built</h2>
+    <div class="stage">
+      <div class="word" aria-hidden="true"></div>
+
+      <article class="project" data-hue="#ff5a45">
+        <div class="card">
+          <div class="rec" role="img" aria-label="A cursor records three steps: press record, work as usual, export the guide">
+            <p><i></i>Recording</p>
+            <ol>
+              <li>Press record</li>
+              <li>Work as you always do</li>
+              <li>Export the guide as Word or PDF</li>
+            </ol>
+            <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M2 2v24l6-6 4 10 6-2.5-4-9.5h8z"/></svg>
+          </div>
+        </div>
+        <div class="info">
+          <div class="name">
+            <p class="kind">01 · Windows app</p>
+            <h3>ClickTracker</h3>
+          </div>
+          <div class="about-it">
+            <p class="first">It writes the manual while you work.</p>
+            <p>Every click is saved with a screenshot and a sentence, and passwords are never stored. We built it at Zentralhack 2026.</p>
+          </div>
+          <div class="meta">
+            <ul><li>Windows 10 and 11</li><li>Free</li><li>Team of 4</li></ul>
+            <p><a href="https://click-tracker.ch">Visit click-tracker.ch</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-hue="#ff8a3d">
+        <div class="card"><img src="/shared/img/chorus.webp?v=2" alt="Chorus with four terminals open, one marked Needs you" width="1800" height="1125" loading="lazy"></div>
+        <div class="info">
+          <div class="name">
+            <p class="kind">02 · Desk for coding agents</p>
+            <h3>Chorus</h3>
+          </div>
+          <div class="about-it">
+            <p class="first">Coding agents side by side on my own PC.</p>
+            <p>Claude Code, Codex, Gemini CLI and plain shells in real terminals, with a helper that tells me which one is waiting.</p>
+          </div>
+          <div class="meta">
+            <ul><li>Windows</li><li>Voice</li><li>Open source</li></ul>
+            <p><a href="/chorus/">See everything in Chorus</a> <a href="https://github.com/xMrLeen/chorus">GitHub</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-hue="#59c7ff">
+        <div class="card"><img src="/shared/img/lite.webp?v=2" alt="Chorus Lite with four terminals in one window" width="1360" height="860" loading="lazy"></div>
+        <div class="info">
+          <div class="name">
+            <p class="kind">03 · Small Rust app</p>
+            <h3>Chorus Lite</h3>
+          </div>
+          <div class="about-it">
+            <p class="first">The core of Chorus, rebuilt as one small window.</p>
+            <p>Terminals, the “needs you” buttons, tasks and changes.</p>
+          </div>
+          <div class="meta">
+            <ul><li>Rust</li><li>85&nbsp;MB at start</li><li>Open source</li></ul>
+            <p><a href="/chorus-lite/">See Chorus Lite</a> <a href="https://github.com/xMrLeen/chorus-lite">GitHub</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-hue="#35d07f">
+        <div class="card"><img src="/shared/img/multi.webp" alt="Multi Terminal with four PowerShell terminals in a grid, filled with demo text" width="1650" height="1020" loading="lazy"></div>
+        <div class="info">
+          <div class="name">
+            <p class="kind">04 · Desktop app</p>
+            <h3>Multi Terminal</h3>
+          </div>
+          <div class="about-it">
+            <p class="first">Several terminals in one window, and nothing else.</p>
+            <p>Press New terminal and the grid arranges itself. Alt and the arrow keys switch between them.</p>
+          </div>
+          <div class="meta">
+            <ul><li>Rust</li><li>PowerShell</li><li>Open source</li></ul>
+            <p><a href="/multi-terminal/">Try the demo</a> <a href="https://github.com/xMrLeen/multi-terminal">GitHub</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-hue="#4a6cff">
+        <div class="card"><img src="/shared/img/pad-edge.webp" alt="Stitched edge and mountain logo of the black ALVIA mousepad, with a coin for scale" width="800" height="1071" loading="lazy"></div>
+        <div class="info">
+          <div class="name">
+            <p class="kind">05 · Mousepad brand</p>
+            <h3>ALVIA</h3>
+          </div>
+          <div class="about-it">
+            <p class="first">My own mousepad, designed in Switzerland.</p>
+            <p>The ALVIA Control CC01 is 4&nbsp;mm thick with a low stitched edge, in Phantom Blue or Moonnight Black.</p>
+          </div>
+          <div class="meta">
+            <ul><li>500&nbsp;×&nbsp;500&nbsp;mm</li><li>In testing</li><li>With Noah</li></ul>
+            <p><a href="/alvia">See the pad</a> <a href="https://alviapads.ch">alviapads.ch</a></p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="marquee mid" aria-hidden="true"><div><b>Made in Switzerland</b><i></i><b>Mr. Leen</b><i></i></div><div><b>Made in Switzerland</b><i></i><b>Mr. Leen</b><i></i></div></div>
+
+  <section class="about" id="about">
+    <div class="wrap split">
+      <div>
+        <h2>About me</h2>
+        <p class="lead">I’m Lean, a Swiss IT professional and a passionate gamer. Some people know me as Mr. Leen.</p>
+        <p>I run ALVIA with Noah. ClickTracker came out of a hackathon with a team, and I made Chorus for working with coding agents.</p>
+        <p class="go"><a class="button" href="/setup">See my setup</a> <a href="https://www.tiktok.com/@mr._leen">My videos on TikTok</a></p>
+      </div>
+      <figure>
+        <img src="/shared/img/setup.webp" alt="My desk with a white PC, a monitor and the blue ALVIA pad" width="1000" height="1760" loading="lazy">
+        <figcaption>My desk.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p class="giant" aria-hidden="true">Mr. Leen</p>
+  <p>Lean, Switzerland</p>
+  <ul>
+    <li><a href="/chorus/">Chorus</a></li>
+    <li><a href="/chorus-lite/">Chorus Lite</a></li>
+    <li><a href="/multi-terminal/">Multi Terminal</a></li>
+    <li><a href="https://github.com/xMrLeen">GitHub</a></li>
+    <li><a href="https://www.tiktok.com/@mr._leen">TikTok</a></li>
+    <li><a href="/links">All links</a></li>
+  </ul>
+</footer>
+<script src="/shared/vendor/gsap.min.js" defer></script>
+<script src="/shared/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/shared/vendor/SplitText.min.js" defer></script>
+<script src="/shared/vendor/lenis.min.js" defer></script>
+<script src="/shared/motion.js" defer></script>
+<script src="/motion.js" defer></script>
+<script src="/shared/fx.js?v=2" defer></script>
+</body>
+</html>

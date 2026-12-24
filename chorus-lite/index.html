@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chorus Lite: coding agents in one small window</title>
+<meta name="description" content="Claude Code, Codex, Gemini CLI, OpenCode and PowerShell side by side in one small native Windows app.">
+<link rel="icon" href="/shared/lite.png" type="image/png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/shared/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/chorus-lite/style.css">
+<link rel="stylesheet" href="/shared/fx.css">
+</head>
+<body>
+<div class="curtain" aria-hidden="true"><span>Light</span></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap bar">
+  <a href="/chorus-lite/"><img src="/shared/lite.png" alt="" width="30" height="30">Chorus Lite</a>
+  <nav aria-label="Sites">
+    <a href="/chorus/">Full Chorus</a>
+    <a href="/multi-terminal/">Multi Terminal</a>
+    <a href="https://github.com/xMrLeen/chorus-lite">GitHub</a>
+    <a href="/">Who built it</a>
+  </nav>
+</header>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<main id="main">
+  <div class="wrap hero">
+    <h1 aria-label="Chorus, light."><span class="w" aria-hidden="true"><span>C</span><span>h</span><span>o</span><span>r</span><span>u</span><span>s</span><span>,</span></span> <span class="w" aria-hidden="true"><span>l</span><span>i</span><span>g</span><span>h</span><span>t</span><span>.</span></span></h1>
+    <p>Coding agents side by side in one small native window. Claude Code, Codex, Gemini CLI, OpenCode and PowerShell run in real terminals, and you can tell which one needs you.</p>
+    <p class="status"><a href="https://github.com/xMrLeen/chorus-lite/releases/latest/download/ChorusLite-Setup.exe">Download for Windows</a>. It’s free and <a href="https://github.com/xMrLeen/chorus-lite">open source</a>.</p>
+  </div>
+
+  <div class="wrap">
+    <dl class="numbers">
+      <div><dt>memory just after starting</dt><dd><span class="sr">85 MB</span><span class="count n85" aria-hidden="true"></span></dd></div>
+      <div><dt>CPU time in 10 idle seconds</dt><dd><span class="sr">0.016 s</span><span class="count n16" aria-hidden="true"></span></dd></div>
+      <div><dt>memory with four PowerShell terminals, not counting the shells</dt><dd><span class="sr">111 MB</span><span class="count n111" aria-hidden="true"></span></dd></div>
+    </dl>
+    <p class="small">Measured on my PC on 22 December 2026, app and WebView2 together. With the four shells it was 220&nbsp;MB. Agents use their own memory on top.</p>
+    <img class="shot" src="/shared/img/lite.webp?v=2" alt="Chorus Lite with four terminals; one asks a question and offers Allow once and Deny" width="1360" height="860" fetchpriority="high">
+  </div>
+
+  <div class="bands"><div class="marquee" aria-hidden="true"><div><b>Claude Code</b><i></i><b>Codex</b><i></i><b>Gemini CLI</b><i></i><b>OpenCode</b><i></i><b>Aider</b><i></i><b>PowerShell</b><i></i></div><div><b>Claude Code</b><i></i><b>Codex</b><i></i><b>Gemini CLI</b><i></i><b>OpenCode</b><i></i><b>Aider</b><i></i><b>PowerShell</b><i></i></div></div></div>
+
+  <section class="wrap">
+    <h2>What’s in it</h2>
+    <dl class="list">
+      <div><dt>Terminals</dt><dd>One grid per project folder, full size for a single pane, and Resume for the last session.</dd></div>
+      <div><dt>Needs you</dt><dd>Allow once, Always and Deny under the pane, with a warning when a command deletes, force pushes or publishes.</dd></div>
+      <div><dt>Agents</dt><dd>Every agent of every project in one list, with the same buttons.</dd></div>
+      <div><dt>Tasks</dt><dd>To do, Doing, Done. Start opens an agent with the task’s text.</dd></div>
+      <div><dt>Changes</dt><dd>What differs from the last commit, file by file.</dd></div>
+      <div><dt>Ask all</dt><dd>One message to every agent in a project.</dd></div>
+      <div><dt>Ctrl + K</dt><dd>Finds every command, project and agent.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>Why it’s light</h2>
+    <p>It’s written in Rust and draws its one window with the WebView2 that Windows already has. No Electron, no Node server, no open port and no framework. Nothing polls while nothing happens.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>Lite or full Chorus?</h2>
+    <table>
+      <thead><tr><th scope="col"><span class="skip">Feature</span></th><th scope="col">Lite</th><th scope="col">Chorus</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Real terminals, agent status, tasks</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Phone view</th><td class="no">No</td><td>Yes</td></tr>
+        <tr><th scope="row">Voice dictation and calls</th><td class="no">No</td><td>Yes</td></tr>
+        <tr><th scope="row">Chat with models</th><td class="no">No</td><td>Yes</td></tr>
+        <tr><th scope="row">Helper and sub-agents</th><td class="no">No</td><td>Yes</td></tr>
+        <tr><th scope="row">A browser for the agents</th><td class="no">No</td><td>Yes</td></tr>
+        <tr><th scope="row">Terminals keep running after you close the window</th><td class="no">No</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+    <p class="go"><a class="button" href="/chorus/">See the full Chorus</a> <a href="https://github.com/xMrLeen/chorus-lite">Chorus Lite on GitHub</a></p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Chorus Lite is built by <a href="/">Mr. Leen</a>. This page uses no JavaScript.</p>
+</footer>
+</body>
+</html>
