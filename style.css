@@ -154,6 +154,7 @@ figcaption { margin-top: 10px; font-size: .9rem; color: var(--soft); }
 .orbit { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .chip { position: absolute; padding: 9px 16px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); background: rgb(14 15 24 / .8); color: var(--ink); font: 700 .85rem Archivo, sans-serif; box-shadow: 0 0 26px color-mix(in srgb, var(--c) 40%, transparent); cursor: pointer; pointer-events: auto; }
 .chip:hover { background: color-mix(in srgb, var(--c) 35%, #0e0f18); }
+@media (max-width: 420px) { .chip { padding: 7px 11px; font-size: .75rem; } }
 .c1 { --c: #ff5a45; left: 2%; top: 4%; }
 .c2 { --c: #ff8a3d; right: 6%; top: 0; }
 .c3 { --c: #59c7ff; right: -2%; top: 46%; }
@@ -161,7 +162,7 @@ figcaption { margin-top: 10px; font-size: .9rem; color: var(--soft); }
 .c5 { --c: #ff6a1f; left: 40%; top: -5%; }
 .c6 { --c: #a98bff; left: -5%; top: 44%; }
 .c7 { --c: #ffc043; left: 27%; bottom: -7%; }
-.c8 { --c: #4a6cff; left: 2%; bottom: 10%; }
+.c8 { --c: #4a6cff; left: 0; bottom: 19%; }
 
 .bands { transform: rotate(-2deg); margin-block: -20px 30px; }
 .bands .marquee:first-child { background: linear-gradient(90deg, #ff5a45, #ff8a3d, #9d7bff); color: #0a0b11; }
