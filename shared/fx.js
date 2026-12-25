@@ -1,4 +1,4 @@
-/* The extra movement for the start page and the Chorus page. Nothing runs with reduced motion. */
+/* The extra movement for the start page and the Kite page. Nothing runs with reduced motion. */
 'use strict';
 (() => {
   if (still) return;
@@ -154,7 +154,7 @@
     gsap.from(split.chars, { yPercent: 100, fontWeight: 100, stagger: .06, ease: 'back.out(2)', scrollTrigger: { trigger: giant, start: 'top bottom', end: 'bottom bottom', scrub: .6 } });
   });
 
-  /* ── Chorus page ── */
+  /* ── Kite page ── */
   const pre = document.querySelector('.pane pre');
   if (pre) {
     // the example terminal types what belongs to each state

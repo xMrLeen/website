@@ -9,8 +9,8 @@ https://xmrleen.github.io/website/
 | [/setup](https://xmrleen.github.io/website/setup) | what is on my desk |
 | [/alvia](https://xmrleen.github.io/website/alvia) | the ALVIA mousepad |
 | [/links](https://xmrleen.github.io/website/links) | all my links |
-| [/chorus](https://xmrleen.github.io/website/chorus/) | Chorus |
-| [/chorus-lite](https://xmrleen.github.io/website/chorus-lite/) | Chorus Lite |
+| [/kite](https://xmrleen.github.io/website/kite/) | Kite |
+| [/kite-lite](https://xmrleen.github.io/website/kite-lite/) | Kite Lite |
 | [/multi-terminal](https://xmrleen.github.io/website/multi-terminal/) | Multi Terminal, with a demo |
 
 These are finished, generated files: plain HTML, CSS and JavaScript, no trackers and nothing loaded from other servers.

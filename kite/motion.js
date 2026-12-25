@@ -1,4 +1,4 @@
-/* Chorus page: the movements act out the features. The page is complete without this file. */
+/* Kite page: the movements act out the features. The page is complete without this file. */
 'use strict';
 if (!still) {
   const mm = gsap.matchMedia();

@@ -36,7 +36,7 @@ h1 { font-size: clamp(3rem, 8.4vw, 7.6rem); font-weight: 900; font-stretch: 112%
 .project:nth-of-type(8) .card img { object-position: center 72%; }
 .info { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 4fr); gap: 16px 48px; align-items: end; margin-top: 28px; }
 .project:nth-of-type(1) { --hue: #ff5a45; }
-.project:nth-of-type(2) { --hue: #ff8a3d; }
+.project:nth-of-type(2) { --hue: #ffc61a; }
 .project:nth-of-type(3) { --hue: #59c7ff; }
 .project:nth-of-type(4) { --hue: #35d07f; }
 .project:nth-of-type(5) { --hue: #ff6a1f; }
