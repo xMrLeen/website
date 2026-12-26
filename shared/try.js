@@ -1,14 +1,13 @@
-/* "Try it live": a small Kite, Kite Lite or Multi Terminal in the browser (which one: data-app on <body>). The commands and the
-   demo agents are in try-core.js. No AI and no server: everything happens on this page and is gone when it closes.
-   Speech to text is the browser's own and only starts after a click. */
+/* "Try it live": a small Kite Lite or Multi Terminal in the browser (which one: data-app on <body>). Kite itself has demo/make-kite.js. The commands and the
+   demo agents are in try-core.js. No AI and no server: everything happens on this page and is gone when it closes. */
 'use strict';
 (() => {
   const KIND = document.body.dataset.app;
-  const KITE = KIND === 'kite', LITE = KIND === 'lite', MULTI = KIND === 'multi';
+  const LITE = KIND === 'lite', MULTI = KIND === 'multi';
   const { project, AGENTS } = window.TryCore;
   const disk = project();
   const fine = matchMedia('(pointer: fine)').matches;
-  const MOST = KITE ? 6 : 9;
+  const MOST = 9;
   const LABEL = { idle: 'Ready', working: 'Working', needs: 'Needs you', done: 'Done', error: 'Error' };
   const NAME = document.title.split(':')[0];
 
@@ -30,9 +29,7 @@
     terms: '<path d="M3 5h18v14H3z"/><path d="m7 9 3 3-3 3M13 15h4"/>', agents: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
     tasks: '<path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z"/>', changes: '<path d="M12 4v8M8 8h8M8 18h8"/>', plus: '<path d="M12 5v14M5 12h14"/>',
     x: '<path d="m6 6 12 12M18 6 6 18"/>', max: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>', stop: '<path d="M7 7h10v10H7z"/>',
-    helper: '<circle cx="12" cy="6" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="m11 8.500-4 6.500M13 8.500l4 6.500M8.500 17h7"/>',
-    mic: '<path d="M12 4a2.500 2.500 0 0 1 2.500 2.500v5a2.500 2.500 0 0 1-5 0v-5A2.500 2.500 0 0 1 12 4zM6.500 11.500a5.500 5.500 0 0 0 11 0M12 17v3"/>',
-    look: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>', send: '<path d="M5 12h14M13 6l6 6-6 6"/>', folder: '<path d="M3 6h6l2 2h10v11H3z"/>',
+    look: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>', folder: '<path d="M3 6h6l2 2h10v11H3z"/>',
   };
   const icon = name => {
     const t = document.createElement('template');
@@ -50,7 +47,7 @@
 
   /* ── terminals ── */
   const STOP = Symbol('stopped');
-  let terms = [], count = 0, now = null, big = null, view = 'terms', slots = 0; // slots: 0 = as many as there are
+  let terms = [], count = 0, now = null, big = null, view = 'terms';
   const listeners = new Set(); // told when a terminal changes its state
   const grid = h('div', { class: 'grid' });
 
@@ -192,12 +189,12 @@
     t.bar = h('div', { class: 'askbar', hidden: true });
     t.stop = iconButton('stop', 'Stop', () => stop(t)); t.stop.hidden = true;
     t.el = h('section', { class: 'pane', 'aria-label': t.title },
-      h('header', {}, !MULTI && h('i', { class: 'lamp' }), t.name, KITE && h('span', { class: 'where' }, 'rocket-app'), t.badge, h('span', { class: 'grow' }), t.stop,
+      h('header', {}, !MULTI && h('i', { class: 'lamp' }), t.name, t.badge, h('span', { class: 'grow' }), t.stop,
         !MULTI && iconButton('max', 'Full size', () => { big = big === t ? null : t; focus(t); arrange(); }), iconButton('x', `Close ${t.title}`, () => close(t))),
       t.body, t.bar);
     t.el.addEventListener('pointerdown', () => focus(t, false));
     t.body.addEventListener('click', () => { if (!String(getSelection())) t.input.focus({ preventScroll: true }); });
-    t.input.addEventListener('focus', () => { focus(t, false); lastField = { el: t.input, send: () => t.line.requestSubmit() }; });
+    t.input.addEventListener('focus', () => focus(t, false));
     t.input.addEventListener('keydown', e => keys(t, e));
     terms.push(t);
     grid.append(t.el);
@@ -223,7 +220,6 @@
   const focus = (t, keyboard = fine) => {
     now = t;
     terms.forEach(x => x.el.classList.toggle('now', x === t));
-    if (slots) arrange();
     if (keyboard && view === 'terms') t.input.focus({ preventScroll: true });
   };
   const jump = t => { show('terms'); if (big) big = t; focus(t); arrange(); t.el.scrollIntoView({ block: 'nearest' }); };
@@ -232,7 +228,6 @@
   const arrange = () => {
     let seen = terms;
     if (big) seen = [big];
-    else if (slots && terms.length > slots) { const first = Math.min(Math.max(0, terms.indexOf(now) - slots + 1), terms.length - slots); seen = terms.slice(first, first + slots); }
     const cols = Math.ceil(Math.sqrt(seen.length)) || 1, last = seen.length % cols;
     terms.forEach(t => { t.el.hidden = !seen.includes(t); });
     seen.forEach((t, i) => { t.el.style.gridColumn = `span ${6 / (last && i >= seen.length - last ? last : cols)}`; });
@@ -272,7 +267,6 @@
     view = name;
     for (const [k, v] of Object.entries(views)) v.el.hidden = k !== name;
     nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.view === name));
-    if (name === 'helper') chatInput.focus({ preventScroll: true });
     refresh();
   };
   let drawing = 0;
@@ -325,99 +319,9 @@
     } };
   }
 
-  /* the Helper: Kite. It passes a task to a demo agent and tells what happens to it. */
-  const chat = h('div', { class: 'chat', role: 'log' });
-  const chatInput = h('textarea', { rows: 1, placeholder: 'What should be done?', 'aria-label': 'What should be done?', maxlength: 400, enterkeyhint: 'send' });
-  if (KITE) {
-    const bubble = (who, ...parts) => { const b = h('div', { class: 'bubble ' + who }, parts); chat.append(b); chat.parentElement.scrollTop = chat.parentElement.scrollHeight; return b; };
-    const ask = text => {
-      bubble('you', text);
-      const t = open({ agent: 'claude', quiet: true });
-      if (!t) return bubble('it', `All ${MOST} terminals are taken. Close one, then ask again.`);
-      bubble('it', 'I started an agent for this. ', button('link', 'Show it', 'Show it', () => { if (terms.includes(t)) jump(t); }));
-      let box = null;
-      const follow = x => {
-        if (x !== t) return;
-        if (t.state === 'needs' && !box) box = bubble('it', h('span', {}, 'It needs you.'), h('div', { class: 'askbar' }, askParts(t)));
-        else if (t.state !== 'needs' && box) { box.replaceChildren('It asked for a permission, and you answered.'); box = null; }
-        if (t.state === 'done') { bubble('it', t.last || 'It is finished.'); listeners.delete(follow); }
-        if (t.state === 'closed' || (t.state === 'idle' && !t.job && t.task === '' && t.told)) { bubble('it', 'The agent was stopped.'); listeners.delete(follow); }
-        if (t.state === 'working') t.told = true;
-      };
-      listeners.add(follow);
-      print(t, '> ' + text); agentTask(t, text);
-    };
-    const form = h('form', { class: 'composer', onsubmit: e => { e.preventDefault(); const text = chatInput.value.trim(); if (!text) return; chatInput.value = ''; ask(text); } },
-      chatInput, iconButton('mic', 'Speak (Ctrl+Space)', () => voice()), h('button', { type: 'submit', class: 'ib go', title: 'Send', 'aria-label': 'Send' }, icon('send')));
-    chatInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
-    chatInput.addEventListener('focus', () => { lastField = { el: chatInput, send: () => form.requestSubmit() }; });
-    chat.append(h('div', { class: 'bubble it' }, 'Tell me what you want done and I start an agent for it. In this demo there is no AI, so the agents play a script.',
-      h('div', { class: 'row' }, ['Fix the countdown', 'Add a dark theme', 'Clean up the project'].map(s => button('btn', s, s, () => ask(s))))));
-    views.helper = { el: h('div', { class: 'view helper' }, h('div', { class: 'chat-scroll' }, chat), form) };
-  }
-
-  /* ── speech to text: Kite. The browser listens; this page only gets the words. ── */
-  let lastField = null, listening = null, agreed = false, wanted = false;
-  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const heard = h('p', {}, ''), pill = h('div', { class: 'pill', hidden: true, role: 'status' }, h('i'), heard, button('btn', 'Stop listening', 'Stop', () => quietNow()));
-  const langs = [...new Set([navigator.language || 'en-US', 'en-US', 'de-CH', 'de-DE', 'fr-FR', 'it-IT'])];
-  const langName = l => { try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(l); } catch { return l; } };
-  const langPick = h('select', { 'aria-label': 'Language' }, langs.map(l => h('option', { value: l }, langName(l))));
-  const permit = h('dialog', { class: 'dialog', 'aria-labelledby': 'permit-title' });
-  const onDevice = async lang => { try { return await Speech.available({ langs: [lang], processLocally: true }) === 'available'; } catch { return false; } };
-  const quietNow = () => { wanted = false; listening?.stop(); };
-  const listen = async () => {
-    const lang = langPick.value, local = await onDevice(lang);
-    if (listening) return;
-    if (!lastField?.el.isConnected || lastField.el.closest('[hidden]')) { if (view === 'terms' && now) now.input.focus(); else { show('helper'); chatInput.focus(); } }
-    const field = lastField, rec = new Speech();
-    rec.lang = lang; rec.continuous = true; rec.interimResults = true;
-    if (local) rec.processLocally = true;
-    rec.onresult = e => {
-      let live = '';
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        const text = e.results[i][0].transcript;
-        if (!e.results[i].isFinal) { live += text; continue; }
-        const m = text.trim().match(/^(.*?)[\s,.]*\b(send it|schick(?:e)? es ab|abschicken|absenden)[\s.!]*$/i);
-        const words = m ? m[1] : text.trim();
-        if (words) field.el.value = (field.el.value.trimEnd() + ' ' + words).trimStart();
-        if (m) { quietNow(); field.send(); }
-      }
-      heard.textContent = live || 'Listening. End with “send it”.';
-    };
-    rec.onerror = e => {
-      const why = { 'not-allowed': 'The microphone is blocked for this page. The browser’s address bar has the switch.', 'service-not-allowed': 'This browser does not allow speech recognition.', 'audio-capture': 'No microphone was found.', network: 'The browser could not reach its speech service.', 'language-not-supported': 'The browser does not know this language.', 'no-speech': 'I heard nothing.' }[e.error];
-      if (why) toast(why);
-    };
-    rec.onend = () => { listening = null; pill.hidden = true; document.body.classList.remove('hears'); field.el.focus({ preventScroll: true }); };
-    try { rec.start(); } catch { return toast('The browser could not start listening.'); }
-    listening = rec; heard.textContent = 'Listening. End with “send it”.'; pill.hidden = false; document.body.classList.add('hears');
-    if (!wanted) rec.stop(); // the key was let go before it began
-  };
-  const voice = async () => {
-    if (listening) return quietNow();
-    if (!Speech) return toast('This browser has no speech recognition. Chrome, Edge and Safari have it.');
-    wanted = true;
-    if (agreed) return listen();
-    const local = await onDevice(langPick.value);
-    if (permit.open) return;
-    permit.replaceChildren(h('h2', { id: 'permit-title' }, 'Speak instead of typing'),
-      h('p', {}, local ? 'Your browser turns speech into text on this device.' : 'Your browser does the listening, and it may send the sound to its maker for that, for example Google or Microsoft.'),
-      h('p', {}, 'This page only gets the words and keeps nothing. The real Kite does all of it on your own PC.'),
-      h('label', {}, 'Language ', langPick),
-      h('div', { class: 'row' }, button('btn', 'Not now', 'Not now', () => permit.close()), button('btn solid', 'Start listening', 'Start listening', () => { agreed = true; wanted = true; permit.close(); listen(); }, { autofocus: true })));
-    permit.showModal();
-  };
-  if (KITE) {
-    let held = 0;
-    addEventListener('keydown', e => { if (e.code !== 'Space' || !e.ctrlKey) return; e.preventDefault(); if (e.repeat) return; held = Date.now(); voice(); });
-    addEventListener('keyup', e => { if ((e.code !== 'Space' && e.key !== 'Control') || !held) return; const long = Date.now() - held > 600; held = 0; if (long && agreed) quietNow(); }); // held: until you let go; tapped: until the next tap
-    addEventListener('pagehide', quietNow);
-  }
-
   /* ── the window ── */
   const root = document.documentElement;
-  root.dataset.theme = KITE && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; // like the apps: Kite follows the system, the others start dark
+  root.dataset.theme = 'dark'; // as the apps start
   const look = () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; };
   const item = (name, pic, label) => h('button', { type: 'button', 'data-view': name, onclick: () => show(name) }, icon(pic), h('span', {}, label), name === 'agents' && h('b', { class: 'count', hidden: true }));
   const logo = $('link[rel=icon]').href;
@@ -431,40 +335,26 @@
   } else {
     const agent = h('select', { 'aria-label': 'New agent', class: 'btn pick' }, h('option', { value: '' }, 'New agent'), Object.entries(AGENTS).map(([k, v]) => h('option', { value: k }, v)));
     agent.addEventListener('change', () => { const a = agent.value; agent.value = ''; show('terms'); open({ agent: a }); });
-    nav.append(...(KITE ? [item('agents', 'agents', 'Agents'), item('helper', 'helper', 'Helper'), item('terms', 'terms', 'Workspace')]
-      : [item('terms', 'terms', 'Terminals'), item('agents', 'agents', 'Agents'), item('tasks', 'tasks', 'Tasks'), item('changes', 'changes', 'Changes')]));
+    nav.append(...[item('terms', 'terms', 'Terminals'), item('agents', 'agents', 'Agents'), item('tasks', 'tasks', 'Tasks'), item('changes', 'changes', 'Changes')]);
     const side = h('aside', { class: 'side' }, brand, nav, h('div', { class: 'proj' }, icon('folder'), h('span', {}, 'rocket-app')), h('span', { class: 'grow' }),
-      KITE && h('button', { type: 'button', class: 'voice', onclick: () => voice() }, h('i', {}, icon('mic')), h('span', {}, h('b', {}, 'Kite Voice'), h('small', {}, 'Ctrl+Space'))),
       h('button', { type: 'button', class: 'side-item', onclick: look }, icon('look'), h('span', {}, 'Light or dark')));
     const top = h('div', { class: 'top' });
-    if (KITE) {
-      const sizes = [0, 1, 2, 3, 4, 6].map(n => h('button', { type: 'button', 'aria-pressed': n === 0, 'aria-label': n ? `Show ${n}` : 'Automatic layout', onclick: e => {
-        slots = n; big = null; show('terms');
-        sizes.forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget));
-        while (n > terms.length) if (!open({ quiet: true })) break;
-        arrange();
-      } }, n ? String(n) : 'Auto'));
-      const clock = h('span', { class: 'clock' }), tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
-      tick(); setInterval(tick, 5000);
-      top.append(h('span', { class: 'tab' }, 'Workspace 1'), h('span', { class: 'grow' }), h('div', { class: 'sizes', role: 'group', 'aria-label': 'Layout' }, sizes), agent, add, clock);
-    } else {
-      lamps = h('div', { class: 'lamps', 'aria-label': 'Running agents' });
-      const all = h('dialog', { class: 'dialog' }), text = h('input', { class: 'field', type: 'text', 'aria-label': 'One message to every agent', placeholder: 'For example: run the tests', maxlength: 200 });
-      all.append(h('h2', {}, 'Ask all'), h('form', { onsubmit: e => {
-        e.preventDefault();
-        const to = terms.filter(t => t.agent && !t.job), line = text.value.trim();
-        if (!line) return;
-        text.value = ''; all.close();
-        if (!to.length) return toast('No agent is free. Start one with New agent.');
-        show('terms'); to.forEach(t => enter(t, line));
-      } }, text, h('div', { class: 'row' }, button('btn', 'Cancel', 'Cancel', () => all.close()), h('button', { type: 'submit', class: 'btn solid' }, 'Send to all agents'))));
-      document.body.append(all);
-      top.append(h('b', { class: 'title' }, 'rocket-app'), lamps, h('span', { class: 'grow' }), button('btn', 'Ask all', 'Ask all', () => all.showModal()), agent, add);
-    }
+    lamps = h('div', { class: 'lamps', 'aria-label': 'Running agents' });
+    const all = h('dialog', { class: 'dialog' }), text = h('input', { class: 'field', type: 'text', 'aria-label': 'One message to every agent', placeholder: 'For example: run the tests', maxlength: 200 });
+    all.append(h('h2', {}, 'Ask all'), h('form', { onsubmit: e => {
+      e.preventDefault();
+      const to = terms.filter(t => t.agent && !t.job), line = text.value.trim();
+      if (!line) return;
+      text.value = ''; all.close();
+      if (!to.length) return toast('No agent is free. Start one with New agent.');
+      show('terms'); to.forEach(t => enter(t, line));
+    } }, text, h('div', { class: 'row' }, button('btn', 'Cancel', 'Cancel', () => all.close()), h('button', { type: 'submit', class: 'btn solid' }, 'Send to all agents'))));
+    document.body.append(all);
+    top.append(h('b', { class: 'title' }, 'rocket-app'), lamps, h('span', { class: 'grow' }), button('btn', 'Ask all', 'Ask all', () => all.showModal()), agent, add);
     main.append(top, ...Object.values(views).map(v => v.el));
     $('#app').append(side, main);
   }
-  document.body.append(toastBox, ...(KITE ? [pill, permit] : []));
+  document.body.append(toastBox);
 
   /* how it looks when you arrive: one free shell, and next to it something is already going on */
   const first = open({ quiet: true });

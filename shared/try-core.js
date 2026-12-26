@@ -208,7 +208,7 @@
       };
     }
 
-    return { files, run, changes, commit, complete, plan, list };
+    return { files, run, changes, commit, complete, plan, list, head: p => saved.get(p) };
   }
   return { project, diff, words, AGENTS };
 });
