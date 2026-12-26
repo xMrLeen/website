@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://ntfy.sh; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft server</title>
+<meta name="description" content="Is this Minecraft server on, who is playing, and which address to join with.">
+<meta name="theme-color" content="#0e1024">
+<link rel="icon" href="/website/shared/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/website/shared/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/website/shared/vendor/lenis.css">
+<link rel="stylesheet" href="/website/shared/base.css">
+<link rel="stylesheet" href="/website/pages.css">
+<link rel="stylesheet" href="/website/shared/fx.css?v=2">
+<link rel="stylesheet" href="/website/minecraftserver/mc.css">
+</head>
+<body class="mc" data-page="server">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="fire">
+  <div class="scene" aria-hidden="true"><canvas></canvas></div>
+  <header class="wrap bar">
+    <a href="/website/">Mr. Leen</a>
+    <nav aria-label="Main">
+      <a href="/website/projects">Projects</a>
+      <a href="/website/alvia">ALVIA</a>
+      <a href="/website/setup">Setup</a>
+      <a href="/website/links">Links</a>
+    </nav>
+  </header>
+  <div class="wrap title">
+    <p class="number" id="number"></p>
+    <h1 id="name">Minecraft server</h1>
+    <p class="now" id="state" role="status">Checking if it’s on</p>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+  <div id="on" hidden>
+    <p class="label">Server address</p>
+    <div class="address"><output id="address"></output><button type="button" class="button" id="copy">Copy address</button></div>
+    <p class="note" id="who"></p>
+    <section class="how">
+      <h2>How to join</h2>
+      <ol>
+        <li>Start Minecraft Java Edition <b id="version"></b>.</li>
+        <li>Choose Multiplayer, then Add Server.</li>
+        <li>Paste the address and join.</li>
+      </ol>
+      <p class="note">The address can change when the server restarts. This page always shows the current one.</p>
+    </section>
+  </div>
+  <p class="none" id="off" hidden>Leave this page open. When the server starts, the address appears here by itself.</p>
+  <noscript><p class="none">This page needs JavaScript to see if the server is on.</p></noscript>
+  <p class="all"><a href="/website/minecraftserver">All servers that are on</a></p>
+</main>
+
+<footer class="wrap foot">
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  <p>The list comes live from ntfy.sh, which sees your IP address like any website you open.</p>
+</footer>
+<script src="/website/shared/vendor/gsap.min.js" defer></script>
+<script src="/website/shared/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/website/shared/vendor/SplitText.min.js" defer></script>
+<script src="/website/shared/vendor/lenis.min.js" defer></script>
+<script src="/website/shared/motion.js" defer></script>
+<script src="/website/shared/fx.js?v=3" defer></script>
+<script src="/website/minecraftserver/weblist.js" defer></script>
+<script src="/website/minecraftserver/mc.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* /minecraftserver and /minecraftserver/server1 and so on. The fire on top is the status: it burns while a server is on. */
+.mc { --hue: #ffc043; --night-sky: #0e1024; }
+.fire { position: relative; min-height: min(74svh, 720px); display: flex; flex-direction: column; background: var(--night-sky); overflow: hidden; isolation: isolate; }
+.scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.scene canvas { display: block; image-rendering: pixelated; }
+.mc .bar { width: min(1200px, 100% - 40px); }
+.title { padding-top: clamp(16px, 5vh, 56px); padding-bottom: 260px; text-shadow: 0 3px 0 var(--night-sky); }
+.mc h1 { padding-top: 0; max-width: 16ch; font-size: clamp(2.8rem, 8.4vw, 7rem); overflow-wrap: anywhere; }
+.number { margin-bottom: 10px; color: var(--hue); font-weight: 800; font-size: 1.2rem; }
+.now { display: flex; align-items: center; gap: 12px; margin-top: 20px; font-size: clamp(1.1rem, 1.7vw, 1.4rem); font-weight: 600; }
+.now::before { content: ""; flex: none; width: 14px; height: 14px; background: #77789a; }
+.now.on::before { background: #35d07f; }
+.now.bad::before { background: #ff5a45; }
+
+.mc main { padding-top: clamp(40px, 6vw, 72px); }
+.label { color: var(--soft); }
+.address { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 8px; }
+.address output { font-size: clamp(1.5rem, 4.6vw, 3.4rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; user-select: all; }
+.mc button.button { background: var(--hue); border-color: var(--hue); color: #0a0b11; font: inherit; font-weight: 700; cursor: pointer; }
+.note { margin-top: 18px; color: var(--soft); }
+.how { margin-top: clamp(56px, 8vw, 96px); }
+.how ol { margin-top: 24px; padding-left: 1.4em; list-style: decimal; font-size: 1.2rem; }
+.how li { padding: 6px 0 6px 6px; }
+.how li::marker { color: var(--hue); font-weight: 800; }
+.how h2 + p { margin-top: 20px; color: var(--soft); }
+.none { font-size: 1.2rem; color: var(--soft); }
+.all { margin-top: 56px; font-weight: 700; }
+.mc .tree { margin-top: 0; }
+.mc .tree:empty { display: none; }
+.mc .tree b { overflow-wrap: anywhere; min-width: 0; }
+.mc .foot p { font-size: .9rem; color: var(--soft); max-width: 52ch; }
+@media (max-width: 760px) { .title { padding-bottom: 220px; } }

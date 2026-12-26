@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://ntfy.sh; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft servers that are on right now</title>
+<meta name="description" content="Minecraft servers started with Lagerfeuer that are on right now, with the address to join.">
+<meta name="theme-color" content="#0e1024">
+<link rel="icon" href="/website/shared/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/website/shared/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/website/shared/vendor/lenis.css">
+<link rel="stylesheet" href="/website/shared/base.css">
+<link rel="stylesheet" href="/website/pages.css">
+<link rel="stylesheet" href="/website/shared/fx.css?v=2">
+<link rel="stylesheet" href="/website/minecraftserver/mc.css">
+</head>
+<body class="mc" data-page="list">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="fire">
+  <div class="scene" aria-hidden="true"><canvas></canvas></div>
+  <header class="wrap bar">
+    <a href="/website/">Mr. Leen</a>
+    <nav aria-label="Main">
+      <a href="/website/projects">Projects</a>
+      <a href="/website/alvia">ALVIA</a>
+      <a href="/website/setup">Setup</a>
+      <a href="/website/links">Links</a>
+    </nav>
+  </header>
+  <div class="wrap title">
+    <h1>Minecraft servers</h1>
+    <p class="now" id="state" role="status">Looking for servers</p>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+  <ul class="tree" id="servers"></ul>
+  <p class="none" id="none" hidden>As soon as somebody starts a server and puts it here, it shows up by itself.</p>
+  <noscript><p class="none">This page needs JavaScript to see which servers are on.</p></noscript>
+
+  <section class="how">
+    <h2>What is this?</h2>
+    <p>These servers run on people’s own PCs, started with <a href="/website/projects#lagerfeuer">Lagerfeuer</a>, an app I’m building. Each one keeps its number while it’s on.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  <p>The list comes live from ntfy.sh, which sees your IP address like any website you open.</p>
+</footer>
+<script src="/website/shared/vendor/gsap.min.js" defer></script>
+<script src="/website/shared/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/website/shared/vendor/SplitText.min.js" defer></script>
+<script src="/website/shared/vendor/lenis.min.js" defer></script>
+<script src="/website/shared/motion.js" defer></script>
+<script src="/website/shared/fx.js?v=3" defer></script>
+<script src="/website/minecraftserver/weblist.js" defer></script>
+<script src="/website/minecraftserver/mc.js" type="module"></script>
+</body>
+</html>
