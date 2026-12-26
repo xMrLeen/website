@@ -17,6 +17,7 @@ h1 > div { padding-bottom: .16em; margin-bottom: -.16em; }
 .hero p { margin-top: 24px; font-size: clamp(1.1rem, 1.7vw, 1.4rem); max-width: 48ch; }
 .hero .status { margin-top: 14px; font-size: .95rem; font-weight: 700; }
 .hero .button { background: #190d03; border-color: #190d03; color: #fff; }
+.hero .plain { background: none; color: #190d03; }
 .hero .shot { margin-top: 56px; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
 
 section { padding-block: clamp(64px, 9vw, 128px); }

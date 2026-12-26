@@ -31,6 +31,7 @@ td.no { color: var(--soft); }
 .go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 36px; }
 .go .button { color: var(--blue); }
 .hero .button { background: var(--blue); border-color: var(--blue); color: #fff; }
+.hero .plain { background: none; color: var(--blue); }
 
 .foot { margin-top: clamp(72px, 10vw, 132px); padding-block: 28px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--soft); }
 
