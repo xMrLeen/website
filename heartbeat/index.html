@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heartbeat the Game: a shooter seen through a body camera</title>
+<meta name="description" content="A free, open-source first-person shooter that runs in the browser. Four maps, seven modes, against bots or with friends over the internet.">
+<meta name="theme-color" content="#0b181d">
+<link rel="icon" href="/website/shared/heart.svg" type="image/svg+xml">
+<link rel="preload" href="/website/shared/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/website/shared/vendor/lenis.css">
+<link rel="stylesheet" href="/website/shared/base.css">
+<link rel="stylesheet" href="/website/heartbeat/style.css">
+<link rel="stylesheet" href="/website/shared/fx.css?v=2">
+</head>
+<body>
+<div class="curtain" aria-hidden="true"><span>Heartbeat</span></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a href="/website/heartbeat/"><img src="/website/shared/heart.svg" alt="" width="30" height="30">Heartbeat the Game</a>
+  <nav aria-label="Main">
+    <a href="#maps">Maps</a>
+    <a href="#friends">With friends</a>
+    <a href="https://github.com/xMrLeen/heartbeat-the-game">GitHub</a>
+    <a href="/website/">Who built it</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- data-bpm and data-trace drive the monitor at the bottom edge -->
+  <section class="open" data-bpm="68" data-trace="#ff5674">
+    <video class="clip" muted loop playsinline preload="auto" poster="/website/shared/heart/harbour.webp" data-src="/website/shared/heart/trailer.mp4" aria-label="Gameplay on several maps: a firefight in the rain, a desert town and a shelled village"></video>
+    <div class="title">
+      <h1>Heartbeat</h1>
+      <p>A shooter seen through a body camera. It runs in your browser, against bots or with friends.</p>
+      <p class="go"><a class="button solid" href="https://xmrleen.github.io/heartbeat-the-game/">Play now</a> <a href="#pulse">See how it plays</a></p>
+    </div>
+  </section>
+
+  <section class="panic" id="pulse" data-bpm="168" data-trace="#ff3b3b">
+    <video class="clip" muted loop playsinline preload="none" poster="/website/shared/heart/panic.webp" data-src="/website/shared/heart/panic.mp4" aria-label="Under fire: the picture darkens at the edges while the player reloads behind sandbags and misses the magazine"></video>
+    <div class="say">
+      <h2>Your pulse plays too</h2>
+      <p>Close shots, explosions and blood loss drive it up. Then the sights shake, the edges of the picture go dark, and your hand can miss the magazine.</p>
+      <p>Get behind cover and it comes down again.</p>
+    </div>
+  </section>
+
+  <section class="maps" id="maps" data-bpm="92" data-map="harbour">
+    <div class="screen">
+      <video class="clip" muted loop playsinline preload="none" poster="/website/shared/heart/harbour.webp" data-src="/website/shared/heart/harbour.mp4" aria-label="Gameplay on the chosen map"></video>
+    </div>
+    <div class="pick">
+      <h2>Four places</h2>
+      <!-- heart.js turns the names into buttons that change the video -->
+      <ul>
+        <li data-map="harbour"><b>Harbour Night</b><span>A city street by the docks. Rain, neon and wet asphalt.</span></li>
+        <li data-map="souk"><b>Souk</b><span>A desert town at noon, with a covered market in the middle.</span></li>
+        <li data-map="village"><b>Village 1944</b><span>Shelled houses, a church without a roof and a barn.</span></li>
+        <li data-map="yard"><b>Plant</b><span>A factory hall with a catwalk, and the yard behind it.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="heat" data-bpm="118" data-trace="#ffb347">
+    <div class="wrap say">
+      <h2>Dark street, warm people</h2>
+      <p>The sniper scope has a heat view. In the game you press <kbd>V</kbd>, here you drag the line.</p>
+    </div>
+    <div class="compare">
+      <img src="/website/shared/heart/heat0.webp" alt="A street at night through the scope: seven soldiers between cars and concrete blocks" width="1600" height="900" loading="lazy">
+      <img class="hot" src="/website/shared/heart/heat1.webp" alt="The same street in the heat view: the soldiers glow orange and white, everything else is nearly black" width="1600" height="900" loading="lazy">
+      <input type="range" min="0" max="100" value="50" aria-label="Share of the picture shown in the heat view">
+    </div>
+  </section>
+
+  <section class="hands" data-bpm="84" data-trace="#7fdcf2">
+    <figure>
+      <video class="clip" muted loop playsinline preload="none" poster="/website/shared/heart/check.webp" data-src="/website/shared/heart/check.mp4" aria-label="The player takes the magazine out, holds it up to the camera and puts it back"></video>
+      <figcaption>
+        <h2>No ammo counter</h2>
+        <p>Hold <kbd>R</kbd> and look into the magazine. Swap it for a full one, or press loose rounds into it one by one while nobody is shooting at you.</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <video class="clip" muted loop playsinline preload="none" poster="/website/shared/heart/door.webp" data-src="/website/shared/heart/door.mp4" aria-label="Bullets knock pieces out of a wooden door, then a grenade tears it apart"></video>
+      <figcaption>
+        <h2>Doors break where you hit them</h2>
+        <p>Bullets take the wood apart piece by piece, and you can shoot through the hole. A grenade takes the rest.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="modes" data-bpm="104" data-trace="#e2c698">
+    <div class="wrap">
+      <h2>Seven modes</h2>
+      <dl>
+        <div><dt>Bomb</dt><dd>Plant it or defuse it. One life per round.</dd></div>
+        <div><dt>Hostage Rescue</dt><dd>Lead the hostages out, or stop it.</dd></div>
+        <div><dt>Team Deathmatch</dt><dd>The team with more kills wins.</dd></div>
+        <div><dt>Free For All</dt><dd>Everyone for themselves.</dd></div>
+        <div><dt>Hardpoint</dt><dd>Hold the zone. It moves every minute.</dd></div>
+        <div><dt>Domination</dt><dd>Hold three zones at once.</dd></div>
+        <div><dt>Kill Confirmed</dt><dd>Only collected dog tags count.</dd></div>
+      </dl>
+      <p>Bomb and Hostage Rescue start each round with 15 seconds of shopping. You have a pistol, a knife and $3000.</p>
+    </div>
+  </section>
+
+  <section class="friends" id="friends" data-bpm="76" data-trace="#bfc8ca">
+    <div class="wrap">
+      <h2>Play with friends, wherever they are</h2>
+      <ol>
+        <li><b>Open a game</b><span>Choose a map and a mode. Your browser runs the match, so there is no account and no server to rent.</span></li>
+        <li><b>Send the link</b><span>“Invite friends” gives you one. Bots fill the free places.</span></li>
+        <li><b>They click Join</b><span>Stay in the game while you play: it ends when the one who opened it leaves.</span></li>
+      </ol>
+      <p>Players connect directly and can see each other’s internet address, so invite people you know.</p>
+    </div>
+  </section>
+
+  <section class="end" data-bpm="0" data-trace="#ff5674">
+    <div class="wrap">
+      <h2>Bring it back to life</h2>
+      <p class="go"><a class="button solid" id="play" href="https://xmrleen.github.io/heartbeat-the-game/">Play now</a> <a href="https://github.com/xMrLeen/heartbeat-the-game">The code on GitHub</a></p>
+      <p>Free and open source, with nothing to install. You need Chrome or Edge on a PC, a mouse, and a moment for the first load.</p>
+      <p class="small">All clips are recorded in the game on the highest graphics setting. A computer player holds the camera.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Heartbeat the Game is built by <a href="/website/">Mr. Leen</a>.</p>
+</footer>
+
+<div class="monitor" hidden>
+  <canvas aria-hidden="true"></canvas>
+  <p aria-hidden="true"><b>68</b> bpm</p>
+  <button type="button" aria-pressed="false">Pause videos</button>
+</div>
+<script src="/website/shared/vendor/gsap.min.js" defer></script>
+<script src="/website/shared/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/website/shared/vendor/SplitText.min.js" defer></script>
+<script src="/website/shared/vendor/lenis.min.js" defer></script>
+<script src="/website/shared/motion.js" defer></script>
+<script src="/website/heartbeat/heart.js" defer></script>
+<script src="/website/shared/fx.js?v=3" defer></script>
+</body>
+</html>

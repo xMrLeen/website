@@ -1,0 +1,124 @@
+/* Heartbeat wears the colours of its maps: the rain at the harbour, the sand of the souk, the fog over the village. */
+:root {
+  color-scheme: dark;
+  --rain: #0b181d; --water: #143039; --neon: #ff5674; --cyan: #7fdcf2; --sand: #e2c698; --fog: #bfc8ca; --brick: #6b4030; --ink: #f2f6f5; --dark: #11191b;
+  --curtain: #ff5674; --curtain-ink: #22060d; --cloud-1: rgb(255 86 116 / .10); --cloud-2: rgb(127 220 242 / .12); --cloud-3: rgb(20 48 57 / .5);
+  --side: max(20px, (100vw - 1320px) / 2);
+}
+body { background: var(--rain); color: var(--ink); padding-bottom: 64px; }
+main { overflow: clip; }
+video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--water); }
+h1, h2 { font-stretch: 118%; font-weight: 880; letter-spacing: -.035em; }
+h2 { font-size: clamp(2.3rem, 5.6vw, 5rem); line-height: .98; }
+h2 + p { margin-top: 22px; }
+p + p { margin-top: 14px; }
+.say p, figcaption p { max-width: 44ch; font-size: clamp(1.05rem, 1.35vw, 1.25rem); }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 30px; font-weight: 650; }
+.solid { background: var(--neon); border-color: var(--neon); color: #22060d; padding: 16px 30px; font-size: 1.15rem; }
+kbd { display: inline-block; min-width: 1.9em; padding: 0 .5em; border: 2px solid currentColor; border-bottom-width: 4px; border-radius: 6px; font: 800 .9em/1.5 Archivo, sans-serif; text-align: center; }
+
+.bar { position: absolute; inset: 0 0 auto; z-index: 5; padding: 20px var(--side); text-shadow: 0 1px 14px rgb(0 0 0 / .7); }
+
+/* ── opening: the footage is the page, the name stands in it ── */
+.open { position: relative; display: grid; align-items: end; height: calc(100svh - 64px); min-height: 560px; }
+.open video { position: absolute; inset: 0; }
+.open::after, .panic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--rain) 0, rgb(11 24 29 / .72) 26%, transparent 62%), linear-gradient(to bottom, rgb(11 24 29 / .55), transparent 18%); }
+.title { position: relative; z-index: 1; padding: 0 var(--side) clamp(28px, 5vh, 60px); }
+h1 { margin-left: -.05em; font-size: clamp(2.9rem, 14.1vw, 15rem); line-height: .82; font-stretch: 125%; transform-origin: 0 70%; }
+.title p:not(.go) { margin-top: clamp(18px, 3vh, 34px); max-width: 38ch; font-size: clamp(1.1rem, 1.7vw, 1.45rem); }
+
+/* ── under fire ── */
+.panic { position: relative; display: grid; align-items: end; min-height: 100svh; background: #000; }
+.panic video { position: absolute; inset: 0; }
+.panic::after { background: linear-gradient(75deg, rgb(8 4 5 / .92) 8%, rgb(8 4 5 / .55) 38%, transparent 66%); }
+.panic .say { position: relative; z-index: 1; padding: 20vh var(--side) 14vh; }
+.panic h2 { max-width: 8em; }
+
+/* ── maps: the section takes the colours of the place ── */
+.maps { --bg: #14323c; --on: var(--ink); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 100svh; background: var(--bg); color: var(--on); transition: background-color .7s, color .7s; }
+.maps[data-map=souk] { --bg: #dcbc88; --on: #2a1c0b; }
+.maps[data-map=village] { --bg: #aeb7b8; --on: #1b2222; }
+.maps[data-map=yard] { --bg: #6b4030; --on: #fbeee4; }
+.screen { position: relative; overflow: hidden; min-height: 56vw; }
+.screen video { position: absolute; inset: 0; background: none; }
+.maps video { transition: opacity .35s; }
+.maps video.swap { opacity: 0; }
+.pick { align-self: center; padding: 72px max(20px, (100vw - 1320px) / 2) 72px clamp(28px, 4vw, 72px); }
+.pick ul { margin-top: 34px; }
+.pick li { border-top: 2px solid color-mix(in srgb, var(--on) 28%, transparent); transition: border-color .7s; }
+.pick button, .pick li:not(:has(button)) { display: block; width: 100%; padding: 15px 0 16px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+.pick b { display: block; font-size: clamp(1.5rem, 2.6vw, 2.5rem); line-height: 1.1; font-weight: 700; font-stretch: 80%; letter-spacing: -.01em; transition: font-stretch .5s cubic-bezier(.16, 1, .3, 1), font-weight .5s; }
+.pick button:hover b { font-stretch: 98%; }
+.pick button[aria-pressed=true] b { font-stretch: 122%; font-weight: 880; }
+.pick span { display: block; max-width: 40ch; }
+.pick button span { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s cubic-bezier(.16, 1, .3, 1), opacity .4s; }
+.pick button span i { overflow: hidden; font-style: normal; }
+.pick button[aria-pressed=true] span { grid-template-rows: 1fr; opacity: 1; }
+.pick button[aria-pressed=true] span i { padding-top: 6px; }
+
+/* ── heat view ── */
+.heat { padding-top: clamp(72px, 11vw, 150px); background: #10031d; }
+.heat .say { width: auto; margin: 0; padding-inline: var(--side); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 60px; }
+.heat h2 { max-width: 9em; }
+.heat h2 + p { margin: 0; max-width: 34ch; }
+.compare { --x: 50%; position: relative; margin-top: clamp(36px, 5vw, 64px); }
+.compare img { width: 100%; }
+.compare .hot { position: absolute; inset: 0; height: 100%; clip-path: inset(0 0 0 var(--x)); }
+.compare::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x); width: 4px; margin-left: -2px; background: #ffe9b0; pointer-events: none; }
+.compare::before { content: "↔"; position: absolute; z-index: 1; top: 50%; left: var(--x); display: grid; place-items: center; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: #ffe9b0; color: #2b0a3d; font-size: 1.7rem; font-weight: 800; pointer-events: none; }
+.compare input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:has(input:focus-visible)::before { outline: 4px solid #fff; outline-offset: 3px; }
+
+/* ── hands and doors: two frames, set against each other ── */
+.hands { display: grid; gap: clamp(72px, 10vw, 150px); padding: clamp(80px, 11vw, 160px) 0; }
+figure { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 28px clamp(28px, 5vw, 80px); align-items: end; margin: 0; padding-right: var(--side); }
+figure + figure { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); padding: 0 0 0 var(--side); }
+figure + figure video { order: 2; }
+figure video { aspect-ratio: 16 / 9; }
+figcaption h2 { font-size: clamp(2rem, 4vw, 3.6rem); }
+
+/* ── modes and friends: paper-light, so the eyes can rest ── */
+.modes { padding: clamp(80px, 11vw, 160px) 0; background: var(--sand); color: #2a1c0b; }
+.modes dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 80px); margin: 44px 0; }
+.modes dl div { padding: 18px 0 20px; border-top: 2px solid rgb(42 28 11 / .3); }
+.modes dt { font-size: clamp(1.4rem, 2.3vw, 2.1rem); line-height: 1.15; font-weight: 820; font-stretch: 108%; letter-spacing: -.02em; }
+.modes dd { margin: 4px 0 0; }
+.friends { padding: clamp(80px, 11vw, 160px) 0; background: var(--fog); color: #141b1c; }
+.friends h2 { max-width: 11em; }
+.friends ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(24px, 4vw, 60px); margin: 52px 0 44px; counter-reset: step; }
+.friends li { counter-increment: step; }
+.friends li::before { content: counter(step); display: block; font-size: clamp(4rem, 9vw, 8.5rem); line-height: .8; font-weight: 900; font-stretch: 125%; letter-spacing: -.05em; color: #c2203f; }
+.friends li b { display: block; margin-top: 22px; font-size: 1.5rem; font-weight: 800; }
+.friends li span { display: block; margin-top: 6px; }
+
+/* ── the end: the line is flat until you point at the button ── */
+.end { display: grid; align-items: center; min-height: 86svh; padding: 100px 0; }
+.end h2 { font-size: clamp(2.8rem, 9vw, 9rem); max-width: 8em; }
+.end .go { margin: 40px 0 34px; }
+.end .solid { padding: 20px 44px; font-size: 1.4rem; }
+.end .small { max-width: 52ch; font-size: .95rem; color: #b5c4c7; }
+.foot { padding: 28px var(--side); font-size: .95rem; }
+
+/* ── the monitor; it replaces the coloured line that shows the progress on the other pages ── */
+.progress { display: none; }
+.monitor { position: fixed; inset: auto 0 0; z-index: 20; display: flex; align-items: center; gap: 18px; height: 64px; padding: 0 var(--side); background: #050c0f; color: var(--ink); }
+.monitor[hidden] { display: none; }
+.monitor canvas { flex: 1; min-width: 0; height: 64px; }
+.monitor p { min-width: 6.2em; margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
+.monitor b { font-size: 1.7rem; font-weight: 850; font-stretch: 110%; }
+.monitor button { padding: 9px 14px; border: 2px solid rgb(242 246 245 / .4); border-radius: 999px; background: none; color: inherit; font: 650 .9rem Archivo, sans-serif; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+.monitor button:hover { border-color: currentColor; }
+
+@media (max-width: 820px) {
+  .maps { grid-template-columns: minmax(0, 1fr); }
+  .screen { min-height: 0; aspect-ratio: 16 / 10; }
+  .pick { padding: 48px 20px 64px; }
+  figure, figure + figure { grid-template-columns: minmax(0, 1fr); padding: 0; }
+  figure + figure video { order: 0; }
+  figcaption { padding-inline: 20px; }
+  .modes dl, .friends ol { grid-template-columns: minmax(0, 1fr); }
+  .compare { height: 74vw; overflow: hidden; }
+  .compare img { height: 100%; object-fit: cover; }
+  .monitor { gap: 12px; }
+  .bar nav { gap: 4px 16px; }
+}

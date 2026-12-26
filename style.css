@@ -143,7 +143,8 @@ figcaption { margin-top: 10px; font-size: .9rem; color: var(--soft); }
 .c5 { --c: #ff6a1f; left: 40%; top: -5%; }
 .c6 { --c: #a98bff; left: -5%; top: 44%; }
 .c7 { --c: #ffc043; left: 27%; bottom: -7%; }
-.c8 { --c: #4a6cff; left: 0; bottom: 19%; }
+.c8 { --c: #ff5674; left: 0; bottom: 19%; }
+.c9 { --c: #4a6cff; right: 27%; bottom: -8%; }
 
 .giant { width: 100%; max-width: none; overflow: hidden; font-size: clamp(3.4rem, 13.5vw, 11rem); font-weight: 900; font-stretch: 100%; line-height: 1.1; white-space: nowrap; text-align: center; }
 .foot { overflow: hidden; }
