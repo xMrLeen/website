@@ -1,6 +1,6 @@
-/* Multi Terminal wears its own app: dark tile, off-white, orange for the terminal you are in. */
-:root { color-scheme: dark; --bg: #0f0f15; --line: #2b2b38; --term: #0c0c0c; --ink: #f7f7f5; --soft: #a9a9b8; --orange: #fa8006;
-  --curtain: #fa8006; --curtain-ink: #1a0d00; --cloud-1: rgb(250 128 6 / .16); --cloud-2: rgb(58 150 221 / .13); --cloud-3: rgb(19 161 14 / .09); }
+/* Multi Terminal wears its own app: the night sky, off-white, kite yellow for the terminal you are in. */
+:root { color-scheme: dark; --bg: #0a1120; --line: #22304d; --term: #070c18; --ink: #f1f5fc; --soft: #b4c0d6; --yellow: #ffc61a;
+  --curtain: #ffc61a; --curtain-ink: #1f1600; --cloud-1: rgb(255 198 26 / .13); --cloud-2: rgb(47 139 255 / .2); --cloud-3: rgb(88 180 255 / .1); }
 body { background: var(--bg); color: var(--ink); }
 
 .hero { padding-block: clamp(32px, 6vw, 84px) 48px; }
@@ -16,12 +16,12 @@ h2 { font-size: clamp(2.2rem, 5vw, 4.2rem); font-weight: 850; font-stretch: 88%;
 .app header { display: flex; align-items: center; justify-content: space-between; height: 58px; padding: 0 10px 0 16px; font-weight: 700; }
 .app header span { display: flex; align-items: center; gap: 10px; }
 .app button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
-.app .add { flex: none; white-space: nowrap; height: 44px; padding: 0 18px; border-radius: 9px; background: var(--orange); color: #1a0d00; font-weight: 700; }
-.app .add:hover:not(:disabled) { background: #ff9a33; }
+.app .add { flex: none; white-space: nowrap; height: 44px; padding: 0 18px; border-radius: 9px; background: var(--yellow); color: #1f1600; font-weight: 700; }
+.app .add:hover:not(:disabled) { background: #ffd75e; }
 .app .add:disabled { opacity: .5; cursor: default; }
 .grid { position: relative; height: clamp(420px, 62svh, 640px); margin: 0 10px 10px; }
 .term { position: absolute; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--term); cursor: pointer; transition: border-color .2s; }
-.term.now { border-color: var(--orange); }
+.term.now { border-color: var(--yellow); }
 .term .head { display: flex; align-items: center; justify-content: space-between; padding-left: 12px; font-size: .85rem; color: var(--soft); }
 .term.now .head { color: var(--ink); }
 .term .head button { width: 40px; height: 36px; font-size: 1.2rem; color: var(--soft); }
@@ -41,14 +41,14 @@ section { padding-block: clamp(64px, 9vw, 128px); }
 .keys dl div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; padding-block: 18px; border-top: 1px solid var(--line); }
 .keys dt { font-weight: 650; }
 .keys dd { margin: 0; color: var(--soft); }
-kbd { display: inline-block; padding: 3px 10px; border: 1px solid #45455a; border-bottom-width: 3px; border-radius: 7px; font: 700 .85rem Archivo, sans-serif; color: var(--ink); transition: transform .12s, border-color .12s; }
-.keys dl div:hover kbd { transform: translateY(2px); border-color: var(--orange); }
+kbd { display: inline-block; padding: 3px 10px; border: 1px solid #3a4b70; border-bottom-width: 3px; border-radius: 7px; font: 700 .85rem Archivo, sans-serif; color: var(--ink); transition: transform .12s, border-color .12s; }
+.keys dl div:hover kbd { transform: translateY(2px); border-color: var(--yellow); }
 
-.get { background: var(--orange); color: #1a0d00; }
+.get { background: var(--yellow); color: #1f1600; }
 .get p { margin-top: 20px; font-size: 1.1rem; }
 .get pre { margin: 32px 0 0; padding: 22px 24px; overflow-x: auto; border-radius: 12px; background: var(--term); color: #f2f2f2; font: 1rem/1.8 "Cascadia Mono", Consolas, monospace; }
 .more p:first-of-type { margin-top: 20px; color: var(--soft); }
-.more .button { color: var(--orange); }
+.more .button { color: var(--yellow); }
 
 .foot { padding-block: 32px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--soft); }
 

@@ -114,8 +114,6 @@ kbd { font: 700 .85em Archivo, sans-serif; border: 1.5px solid currentColor; bor
 
 /* ── more movement ── */
 :root { --curtain: #ffc61a; --curtain-ink: #190d03; --cloud-1: rgb(255 198 26 / .2); --cloud-2: rgb(157 123 255 / .16); --cloud-3: rgb(84 201 138 / .13); }
-.marquee { color: var(--kite); border-bottom: 1px solid var(--line); }
-.marquee.mid { background: #f1f1f3; color: #190d03; border: 0; transform: rotate(-1.5deg) scale(1.02); }
 .floaters { position: relative; z-index: 3; height: 0; margin-left: auto; width: 460px; pointer-events: none; }
 .floaters span { position: absolute; padding: 10px 18px; border-radius: 999px; background: #190d03; color: #fff; font-weight: 750; white-space: nowrap; box-shadow: 0 14px 34px rgb(60 20 0 / .35); }
 .f1 { left: 0; bottom: 30px; }

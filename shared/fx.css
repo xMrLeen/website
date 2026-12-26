@@ -43,16 +43,6 @@
 .ring.over { scale: 1.8; background: rgb(255 255 255 / .2); }
 .spark { position: fixed; z-index: 600; width: 16px; height: 3px; margin: -1.5px 0 0 -8px; border-radius: 3px; background: #ffb04d; pointer-events: none; }
 
-/* endless bands of names */
-.marquee { display: flex; overflow: hidden; white-space: nowrap; user-select: none; padding-block: 18px; }
-.marquee div { display: flex; flex: none; align-items: center; gap: 48px; padding-right: 48px; animation: march 26s linear infinite; font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 850; font-stretch: 115%; line-height: 1.1; }
-.marquee b { font-weight: inherit; }
-.marquee b:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px var(--stroke, currentColor); }
-.marquee i { flex: none; width: .28em; height: .28em; border-radius: 50%; background: currentColor; animation: pulse 1.4s ease-in-out infinite alternate; }
-.marquee.back div { animation-direction: reverse; animation-duration: 32s; }
-@keyframes march { to { transform: translateX(-100%); } }
-@keyframes pulse { to { transform: scale(2); opacity: .35; } }
-
 /* light that follows the mouse across a picture, and a sweep over the slide in front */
 .glare { position: absolute; inset: 0; z-index: 3; border-radius: inherit; background: radial-gradient(360px at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .22), transparent 60%); opacity: 0; pointer-events: none; transition: opacity .3s; }
 :hover > .glare { opacity: 1; }
@@ -60,8 +50,8 @@
 .active .shine { animation: glint 3.2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .curtain, .aurora i, .marquee i, .shine { display: none; }
+  .curtain, .aurora i, .shine { display: none; }
 }
 
-/* tilted bands must not make the page scroll sideways */
+/* the clouds and tilted slides must not make the page scroll sideways */
 html, body { overflow-x: clip; }

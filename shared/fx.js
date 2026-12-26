@@ -80,12 +80,6 @@
     gsap.from(el, { y: 36, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 96%', ...replay } });
   });
 
-  /* the bands of names lean with the speed of the scroll */
-  const bands = all('.marquee');
-  const lean = bands.map(b => gsap.quickTo(b, 'skewX', { duration: .5, ease: 'power3' }));
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => lean.forEach((to, i) => to(gsap.utils.clamp(-14, 14, s.getVelocity() / (i % 2 ? 220 : -220)))) });
-  ScrollTrigger.addEventListener('scrollEnd', () => lean.forEach(to => to(0)));
-
   /* each new slide brings its words in one by one */
   const stage = document.querySelector('.stage');
   if (stage) {

@@ -104,9 +104,6 @@ h1 .w + .w span:nth-child(6) { animation-delay: 1.25s; }
 .n16::after { content: "0.0" counter(n, decimal-leading-zero) "\00a0s"; }
 @keyframes count { from { --n: 0; } }
 
-.bands { padding-top: 72px; transform: rotate(-1.5deg); }
-.marquee { color: var(--blue); border-block: 1px solid var(--line); font-weight: 200; }
-.marquee div { font-weight: 200; }
 .list div { transition: padding .3s cubic-bezier(.16, 1, .3, 1), background-color .3s; }
 .list div:hover { padding-left: 18px; background: #f1f5ff; }
 tbody tr { transition: background-color .25s; }

@@ -53,15 +53,6 @@ h3 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); font-weight: 850; font-stretch: 11
 .meta p { margin-top: 16px; }
 .meta a { color: var(--ink); font-weight: 700; margin-right: 18px; white-space: nowrap; }
 
-/* ClickTracker's picture is drawn, and plays while it is in front */
-.rec { position: absolute; inset: 0; padding: 7% 8%; background: #fff; color: #14151c; container-type: inline-size; }
-.rec p { display: flex; align-items: center; gap: .6em; font-weight: 800; font-size: 3cqw; color: #d8331f; }
-.rec p i { width: .8em; height: .8em; border-radius: 50%; background: currentColor; }
-.rec ol { margin-top: 5cqw; display: grid; gap: 3.6cqw; counter-reset: s; }
-.rec li { counter-increment: s; display: flex; align-items: center; gap: 2.4cqw; padding: 2cqw 2.4cqw; border-radius: 1.6cqw; background: #f2f3f7; font-size: 3.8cqw; font-weight: 650; }
-.rec li::before { content: counter(s); display: grid; place-items: center; width: 6cqw; height: 6cqw; border-radius: 50%; background: #e23d28; color: #fff; }
-.rec svg { position: absolute; left: 62%; top: 82%; width: 4.6cqw; fill: #14151c; stroke: #fff; stroke-width: 2; }
-
 /* ── the slideshow (added by motion.js): slides come from the right and leave to the left ── */
 .slides > h2 { padding-bottom: 24px; }
 .slides .project { --hue: inherit; }
@@ -85,7 +76,6 @@ h3 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); font-weight: 850; font-stretch: 11
 /* a window bar with three dots */
 .slides .card::before { content: ""; position: absolute; inset: 0 0 auto; height: 30px; background: radial-gradient(circle at 16px 15px, #4a4d5c 4px, transparent 4.5px), radial-gradient(circle at 30px 15px, #4a4d5c 4px, transparent 4.5px), radial-gradient(circle at 44px 15px, #4a4d5c 4px, transparent 4.5px), #14151d; }
 .slides .card::after { content: ""; position: absolute; inset: 0; background: var(--night); opacity: var(--shade, 0); pointer-events: none; }
-.slides .rec { top: 30px; }
 .slides .project.active .card { border-color: color-mix(in srgb, var(--hue) 70%, var(--line)); box-shadow: 0 0 70px color-mix(in srgb, var(--hue) 30%, transparent); }
 
 /* the words under it */
@@ -104,15 +94,6 @@ h3 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); font-weight: 850; font-stretch: 11
 .tabs button[aria-current="true"] { background: color-mix(in srgb, var(--hue) 22%, #101119); border-color: color-mix(in srgb, var(--hue) 55%, transparent); color: #fff; font-weight: 700; }
 .tabs .arrow { width: 42px; height: 42px; padding: 0; border-color: var(--line); background: #0e0f16; color: var(--ink); font-size: 1.1rem; }
 .tabs .arrow:disabled { opacity: .35; cursor: default; }
-
-.slides .active .rec svg { animation: trip 6s ease-in-out 2; }
-.slides .active .rec li { animation: hit 6s ease-out 2 both; }
-.slides .active .rec li:nth-child(2) { animation-delay: 1.4s; }
-.slides .active .rec li:nth-child(3) { animation-delay: 2.8s; }
-.slides .active .rec p i { animation: blink 1s steps(2, jump-none) 5; }
-@keyframes trip { 0% { left: 62%; top: 82%; } 10%, 18% { left: 30%; top: 36%; } 33%, 41% { left: 44%; top: 54%; } 56%, 64% { left: 58%; top: 72%; } 90%, 100% { left: 62%; top: 82%; } }
-@keyframes hit { 0%, 9% { background: #f2f3f7; transform: none; } 12% { background: #ffd9d3; transform: scale(1.035); } 24%, 100% { background: #ffeae6; transform: none; } }
-@keyframes blink { 50% { opacity: .2; } }
 
 /* ── about ── */
 .about { padding-block: clamp(80px, 11vw, 160px); }
@@ -163,11 +144,6 @@ figcaption { margin-top: 10px; font-size: .9rem; color: var(--soft); }
 .c6 { --c: #a98bff; left: -5%; top: 44%; }
 .c7 { --c: #ffc043; left: 27%; bottom: -7%; }
 .c8 { --c: #4a6cff; left: 0; bottom: 19%; }
-
-.bands { transform: rotate(-2deg); margin-block: -20px 30px; }
-.bands .marquee:first-child { background: linear-gradient(90deg, #ff5a45, #ff8a3d, #9d7bff); color: #0a0b11; }
-.bands .marquee:last-child { border-block: 1px solid var(--line); color: var(--soft); }
-.marquee.mid { transform: rotate(2deg); background: linear-gradient(90deg, #4a6cff, #35d07f); color: #0a0b11; margin-top: 40px; }
 
 .giant { width: 100%; max-width: none; overflow: hidden; font-size: clamp(3.4rem, 13.5vw, 11rem); font-weight: 900; font-stretch: 100%; line-height: 1.1; white-space: nowrap; text-align: center; }
 .foot { overflow: hidden; }
